@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+/* Responsive container */
+.letter-content {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+/* Image styling */
+.letter-content img {
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  border-radius: 15px;
+  margin: 15px auto;
+  display: block;
+}
+
+/* Video styling */
+.letter-content video {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 15px;
+  margin: 15px auto;
+  display: block;
+}
+
+/* Mobile support */
+@media (max-width: 600px) {
+  .letter-content {
+    padding: 10px;
+  }
+  .letter-content img,
+  .letter-content video {
+    max-width: 100%;
+  }
+}
+
+body{
+  margin:0;
+  font-family:Poppins, sans-serif;
+  overflow-x:hidden;
+}
+
+.page{
+  height:100vh;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* PAGE 1 */
+#page1{
+  display:flex;
+  background:#ffb6c1;
+}
+.popup{
+  background:#ff69b4;
+  padding:40px 60px;
+  border-radius:20px;
+  color:white;
+  text-align:center;
+}
+
+/* PAGE 2 */
+#page2{
+  background:#fff0f5;
+}
+.letters{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+.letter{
+  background:#ff69b4;
+  padding:30px;
+  color:white;
+  border-radius:15px;
+  cursor:pointer;
+  font-size:22px;
+  transition:0.3s;
+}
+.letter:hover{transform:scale(1.05);}
+
+/* LETTER PAGE */
+#letterPage{
+  background:#ffe4ec;
+  overflow-y:auto;
+  padding:30px 0;
+}
+.scroll{
+  animation:scrollOpen 1.4s ease;
+}
+@keyframes scrollOpen{
+  from{transform:translateY(100%);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+.letterBox{
+  background:white;
+  border-radius:20px;
+  padding:25px;
+  max-width:400px;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  text-align:center;
+}
+
+.back{
+  background:#ff69b4;
+  color:white;
+  margin-top:20px;
+}
+
+/* 🎉 POPPER BLAST */
+.popper{
+  position:fixed;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  animation:blast 1.2s ease-out forwards;
+}
+@keyframes blast{
+  to{
+    transform:translate(var(--x), var(--y)) scale(0);
+    opacity:0;
+  }
+}
+
+/* 🎊 CONTINUOUS FALLING POPPERS */
+.fall{
+  position:fixed;
+  width:8px;
+  height:14px;
+  top:-20px;
+  animation:fall 5s linear forwards;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music"></audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <div class="popup">
+    <h1>🎉 Happy Birthday 🎂</h1>
+    <p>Tap to open your letters 💌</p>
+    <button onclick="showPage('page2')">Tap Here</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1 style="color:#ff1493;">💌 Your Letters 💌</h1>
+  <div class="letters">
+    <div class="letter" onclick="openLetter(1)">💌 Letter 1</div>
+    <div class="letter" onclick="openLetter(2)">💌 Letter 2</div>
+    <div class="letter" onclick="openLetter(3)">💌 Letter 3</div>
+  </div>
+</div>
+
+<!-- LETTER PAGE -->
+<div class="page" id="letterPage">
+  <div class="letterBox scroll letter-content">
+    <h2 id="title"></h2>
+
+    <div class="letter-content">
+      <img id="img" style="display:none;">
+      <video id="video" controls muted playsinline style="display:none;"></video>
+    </div>
+
+    <p id="text"></p>
+    <button class="back" onclick="goBack()">⬅ Back</button>
+  </div>
+</div>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+  document.getElementById(id).style.display='flex';
+}
+
+/* CONTINUOUS FALLING POPPERS */
+setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="fall";
+  f.style.left=Math.random()*100+"vw";
+  f.style.background=`hsl(${Math.random()*360},100%,70%)`;
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),5000);
+},200);
+
+/* POPPER BLAST */
+function popperBlast(){
+  for(let i=0;i<120;i++){
+    let p=document.createElement("div");
+    p.className="popper";
+    p.style.left="50vw";
+    p.style.top="50vh";
+    p.style.background=`hsl(${Math.random()*360},100%,60%)`;
+    p.style.setProperty("--x",(Math.random()*500-250)+"px");
+    p.style.setProperty("--y",(Math.random()*500-250)+"px");
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1200);
+  }
+}
+
+/* LETTER DATA */
+const letters={
+  1:{
+    title:"💖 Letter One",
+    img:"image/pg1.png",
+    text:"I love you soooo much 💕",
+    music:"music/song1.mp3"
+  },
+  2:{
+    title:"🌸 Letter Two",
+    img:"image/pg2.png",
+    text:"Every moment with you is magic ✨",
+    music:"music/song2.mp3"
+  },
+  3:{
+    title:"🎉 Letter Three",
+    video:"videos/pg3ss.mp4",
+    text:"May all your dreams come true 🎂",
+    music:"music/song3.mp3"
+  }
+};
+
+function openLetter(n){
+  showPage("letterPage");
+
+  const img=document.getElementById("img");
+  const video=document.getElementById("video");
+
+  img.style.display="none";
+  video.style.display="none";
+  video.pause();
+  video.src="";
+
+  title.innerText=letters[n].title;
+  text.innerText=letters[n].text;
+
+  if(letters[n].img){
+    img.src=letters[n].img;
+    img.style.display="block";
+  }
+
+  if(letters[n].video){
+    video.src=letters[n].video;
+    video.style.display="block";
+    video.play();
+  }
+
+  music.src=letters[n].music;
+  music.play();
+
+  popperBlast();
+}
+
+function goBack(){
+  music.pause();
+  showPage("page2");
+}
+
+showPage("page1");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+BirthdayWebsite/
+│
+├── birthday
+│
+├── image/
+│   ├── pg1.png
+│   └── pg2.png
+│
+├── videos/
+│   └── pg3ss.mp4
+│
+└── music/
+    ├── song1.mp3
+    ├── song2.mp3
+    └── song3.mp3
